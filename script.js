@@ -1,5 +1,5 @@
 const sidebar = document.querySelector(".sidebar");
-const sidebarToggleBtn = document.querySelector(".sidebar-toggle");
+const sidebarToggleBtn = document.querySelectorAll(".sidebar-toggle");
 const themeToggleBtn = document.getElementById('theme-toggle');
 const searchForm = document.querySelector(".search-form");
 
@@ -11,8 +11,10 @@ const shouldUseDarkTheme = savedTheme === "dark" || (!savedTheme && systemPrefer
 document.body.classList.toggle("dark-theme", shouldUseDarkTheme);
 
 // toggle sidebar collapsed state on button click
-sidebarToggleBtn.addEventListener("click", () => {
-  sidebar.classList.toggle("collapsed");
+sidebarToggleBtn.forEach(btn => {
+  btn.addEventListener("click", () => {
+    sidebar.classList.toggle("collapsed");
+  })
 });
 
 // expand the sidebar when the search form is clicked
@@ -28,3 +30,7 @@ themeToggleBtn.addEventListener("click", () => {
   const isDark = document.body.classList.toggle("dark-theme");
   localStorage.setItem("theme", isDark ? "dark" : "light");
 });
+
+if(window.innerWidth > 768) {
+  sidebar.classList.add("collapsed");
+}
